@@ -1,0 +1,91 @@
+@model IT15_LabExam_Balmes.Models.EmployeePayrollHistoryViewModel
+@using System.Linq
+
+@{
+    ViewData["Title"] = "Payroll History";
+    var totalGross = Model.Payrolls.Sum(p => p.GrossPay);
+    var totalNet = Model.Payrolls.Sum(p => p.NetPay);
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Payroll History</h1>
+        <p class="text-muted mb-0">
+            Employee: <strong>@Model.Employee.LastName, @Model.Employee.FirstName</strong>
+            | Position: @Model.Employee.Position
+            | Department: @Model.Employee.Department
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Employees" asp-action="Index" class="btn btn-outline-secondary">Back to Employees</a>
+        <a asp-action="Create" asp-route-employeeId="@Model.Employee.EmployeeId" class="btn btn-primary">Add Payroll
+            Record</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Records</h2>
+                    <p class="display-6 mb-0">@Model.Payrolls.Count</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Total Gross</h2>
+                    <p class="display-6 mb-0">@totalGross.ToString("C")</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="h6 text-muted">Total Net</h2>
+                    <p class="display-6 mb-0">@totalNet.ToString("C")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Payroll ID</th>
+                    <th>Date</th>
+                    <th>Days Worked</th>
+                    <th>Gross Pay</th>
+                    <th>Deduction</th>
+                    <th>Net Pay</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var payroll in Model.Payrolls)
+                {
+                    <tr>
+                        <td>@payroll.PayrollId</td>
+                        <td>@payroll.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@payroll.DaysWorked</td>
+                        <td>@payroll.GrossPay.ToString("C")</td>
+                        <td>@payroll.Deduction.ToString("C")</td>
+                        <td>@payroll.NetPay.ToString("C")</td>
+                        <td class="text-end">
+                            <a asp-action="Edit" asp-route-id="@payroll.PayrollId"
+                               class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@payroll.PayrollId"
+                               class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Payrolls.Any())
+    {
+        <div class="alert alert-info">No payroll transactions found for this employee yet.</div>
+    }

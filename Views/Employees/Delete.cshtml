@@ -1,0 +1,43 @@
+@model IT15_LabExam_Balmes.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h1 class="h3 mb-3 text-danger">Delete Employee</h1>
+
+@if (Model.Payrolls.Count > 0)
+{
+    <div class="alert alert-warning" role="alert">
+        Deleting this employee will also remove @Model.Payrolls.Count payroll record(s).
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Are you sure you want to delete this employee?</h2>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Employee ID</dt>
+            <dd class="col-sm-8">@Model.EmployeeId</dd>
+
+            <dt class="col-sm-4">Name</dt>
+            <dd class="col-sm-8">@Model.LastName, @Model.FirstName</dd>
+
+            <dt class="col-sm-4">Position</dt>
+            <dd class="col-sm-8">@Model.Position</dd>
+
+            <dt class="col-sm-4">Department</dt>
+            <dd class="col-sm-8">@Model.Department</dd>
+
+            <dt class="col-sm-4">Daily Rate</dt>
+            <dd class="col-sm-8">@Model.DailyRate.ToString("C")</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post" class="mt-4 d-flex gap-2">
+            <input type="hidden" asp-for="EmployeeId" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
